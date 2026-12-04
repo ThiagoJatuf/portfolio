@@ -17,9 +17,12 @@ Estudiante de la Tecnicatura Universitaria en Programación, UTN FRC
 </div>
 
 <p align="center">
-  <img src="docs/screenshot-desktop.png" alt="Portfolio en escritorio" width="72%" />
+  <img src="docs/screenshot-desktop.png" alt="Portfolio en escritorio, modo claro" width="72%" />
   &nbsp;
   <img src="docs/screenshot-mobile.png" alt="Portfolio en mobile" width="22%" />
+</p>
+<p align="center">
+  <img src="docs/screenshot-desktop-dark.png" alt="Portfolio en escritorio, modo oscuro" width="72%" />
 </p>
 
 ## Sobre el proyecto
@@ -30,16 +33,16 @@ Lo desarrollé con **Spec-Driven Development (SDD)**: cada funcionalidad se espe
 
 ## Funcionalidades
 
-- **Inicio** con efecto de tipeo que rota entre mis roles y una tarjeta de código generada a partir de mis datos.
-- **Fondo con luces difusas** que se desplazan con el scroll (parallax por `requestAnimationFrame`, sin re-renders de React).
-- **Sobre mí** con bio, estadísticas, intereses y una línea de tiempo de formación.
-- **Skills** agrupadas por categoría: Backend, Frontend, Bases de datos y DevOps.
-- **Proyectos** con logros, tecnologías y links al sitio y al código. Los filtros por categoría aparecen automáticamente cuando hay más de una.
-- **Contacto** por WhatsApp (con mensaje predefinido), email con botón de copiar, LinkedIn y GitHub.
-- **Navegación** con resaltado de la sección activa y menú mobile accesible (se cierra con `Esc`).
+- **Tema claro y oscuro** con la paleta de mi logo: botón en la navbar, respeta la preferencia del sistema y recuerda la elección.
+- **Inicio** con nombre, titular, foto y links directos a GitHub, LinkedIn y WhatsApp.
+- **Fondo con luces sutiles** que se desplazan con el scroll (parallax por `requestAnimationFrame`, sin re-renders de React).
+- **Experiencia** en línea de tiempo, con responsabilidades, impacto y tecnologías de cada proyecto.
+- **Proyectos** con capturas reales y links al sitio y al repositorio.
+- **Stack** agrupado en Backend, Frontend, Bases de datos, Testing, DevOps y Prácticas.
+- **Contacto** por email (con botón de copiar), WhatsApp con mensaje predefinido, LinkedIn y GitHub.
 - **Accesibilidad:** HTML semántico, foco visible, link "saltar al contenido", `aria-live` y soporte de `prefers-reduced-motion`.
 - **Responsive** desde 360px, con meta tags para SEO y Open Graph.
-- **Liviano:** unos 78 KB de JS (gzip) y sin librerías de UI ni de animación.
+- **Liviano:** unos 77 KB de JS (gzip) y sin librerías de UI ni de animación.
 
 ## Stack
 
@@ -47,7 +50,8 @@ Lo desarrollé con **Spec-Driven Development (SDD)**: cada funcionalidad se espe
 |---|---|
 | UI | React 19 + TypeScript (modo `strict`) |
 | Build | Vite |
-| Estilos | Tailwind CSS v4, con tokens de diseño propios en `@theme` |
+| Estilos | Tailwind CSS v4, con tokens por tema (variables CSS + `@theme inline`) |
+| Tipografía | Inter (autoalojada con `@fontsource-variable/inter`) |
 | Calidad | oxlint |
 | Deploy | Netlify |
 
@@ -62,6 +66,7 @@ Las especificaciones viven en [`specs/`](specs/) y guían todo el desarrollo:
 | [`001-portfolio/plan.md`](specs/001-portfolio/plan.md) | **Cómo** se construye: stack, estructura y decisiones técnicas |
 | [`001-portfolio/tasks.md`](specs/001-portfolio/tasks.md) | Tareas trazables a cada requisito, con notas de QA |
 | [`002-rediseno-whatsapp/`](specs/002-rediseno-whatsapp/spec.md) | Iteración 2: rediseño grafito + esmeralda, fondo con scroll y WhatsApp |
+| [`003-light-theme-redesign/`](specs/003-light-theme-redesign/spec.md) | Iteración 3: estilo minimalista, tema claro/oscuro con la paleta del logo y sección Experiencia |
 
 **Flujo:** spec → plan → tareas → implementación → QA. Si algo cambia durante la implementación, primero se actualiza la spec.
 
@@ -74,9 +79,9 @@ Las especificaciones viven en [`specs/`](specs/) y guían todo el desarrollo:
 └── src/
     ├── data/profile.ts     # ÚNICA fuente de contenido (textos, proyectos, links)
     ├── types.ts            # contrato de datos
-    ├── components/         # Navbar, Hero, About, Skills, Projects, Contact...
-    │   └── ui/             # SectionHeader, Reveal, Icons
-    ├── hooks/              # useTypewriter, useActiveSection, usePrefersReducedMotion
+    ├── components/         # Navbar, Hero, About, Experience, Projects, Skills, Education, Contact...
+    │   └── ui/             # Section, Reveal, Icons
+    ├── hooks/              # useTheme, useActiveSection, usePrefersReducedMotion
     ├── lib/links.ts        # armado del link de WhatsApp
     └── index.css           # tokens de diseño y animaciones
 ```
@@ -103,7 +108,8 @@ npm run dev       # http://localhost:5173
 
 Todo el contenido está en **[`src/data/profile.ts`](src/data/profile.ts)**. Los componentes no tienen texto personal, así que para actualizar el portfolio solo se edita ese archivo:
 
-- **Agregar un proyecto:** sumá un objeto a `projects`.
+- **Agregar experiencia:** sumá un objeto a `experience` (rol, organización, responsabilidades y tecnologías).
+- **Agregar un proyecto:** sumá un objeto a `projects`; la captura va en `src/assets/projects/`.
 - **Agregar una skill:** sumá `{ name, category }` a `skills`.
 - **Cambiar la foto:** reemplazá `src/assets/thiago.webp`. Si quitás `avatarUrl`, se muestran las iniciales.
 - **WhatsApp:** `socials.whatsapp` (formato internacional sin `+`) y `socials.whatsappMessage`.

@@ -1,19 +1,26 @@
-// Contrato de datos — ver specs/001-portfolio/spec.md §6 y specs/002-rediseno-whatsapp/spec.md §3
+// Contrato de datos — specs 001 §6, 002 §3 y 003 §3
 
-export type SkillCategory = 'Frontend' | 'Backend' | 'Bases de datos' | 'DevOps y herramientas'
+export type SkillCategory = 'Backend' | 'Frontend' | 'Bases de datos' | 'Testing' | 'DevOps' | 'Prácticas'
 
 export type ProjectCategory = 'Full Stack' | 'Frontend' | 'Backend'
-
-export interface Stat {
-  value: string
-  label: string
-}
 
 export interface Education {
   period: string
   title: string
   institution: string
   description: string
+}
+
+export interface Experience {
+  role: string
+  org: string
+  context: string
+  /** Opcional: si no se conoce, no se muestra */
+  period?: string
+  location: string
+  current?: boolean
+  highlights: string[]
+  tech: string[]
 }
 
 export interface Skill {
@@ -25,7 +32,8 @@ export interface Project {
   title: string
   subtitle?: string
   description: string
-  highlights?: string[]
+  /** Captura del sitio (import de src/assets/projects) */
+  image?: string
   tags: string[]
   category: ProjectCategory
   featured?: boolean
@@ -35,9 +43,9 @@ export interface Project {
 
 export interface Profile {
   name: string
-  firstName: string
   initials: string
-  roles: string[]
+  role: string
+  headline: string
   tagline: string
   location: string
   email: string
@@ -51,9 +59,9 @@ export interface Profile {
     whatsappMessage?: string
   }
   bio: string[]
-  stats: Stat[]
   interests: string[]
   softSkills: string[]
+  experience: Experience[]
   education: Education[]
   skills: Skill[]
   projects: Project[]

@@ -1,5 +1,7 @@
 import { About } from './components/About'
 import { Contact } from './components/Contact'
+import { Education } from './components/Education'
+import { Experience } from './components/Experience'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Navbar } from './components/Navbar'
@@ -22,11 +24,18 @@ export default function App() {
       <main id="main" className="relative">
         <Hero profile={profile} />
         <About profile={profile} />
+        <Experience items={profile.experience} />
+        <Projects projects={profile.projects} githubUrl={profile.socials.github} />
         <Skills skills={profile.skills} />
-        <Projects projects={profile.projects} />
+        <Education items={profile.education} />
         <Contact profile={profile} />
       </main>
-      <Footer name={profile.name} />
+      <Footer
+        name={profile.name}
+        location={profile.location}
+        github={profile.socials.github}
+        linkedin={profile.socials.linkedin}
+      />
     </>
   )
 }

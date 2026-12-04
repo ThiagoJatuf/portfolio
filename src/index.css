@@ -1,16 +1,61 @@
 @import 'tailwindcss';
 
-/* RF-09 — Paleta "Grafito + esmeralda" */
-@theme {
-  --color-bg: #0a0a0b;
-  --color-surface: #141416;
-  --color-surface-2: #1c1c1f;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-ink: #ededed;
-  --color-muted: #8a8a93;
-  --color-accent: #10b981;
-  --color-accent-soft: #34d399;
-  --font-sans: Inter, 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+/* RF-13 — modo oscuro por clase .dark en <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* RF-13 — tokens por tema (spec 003 §RF-13) */
+:root {
+  /* Paleta del logo TJ — claro: T azul marino, J azul */
+  --bg: #fbfcfe;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --heading: #0f172a;
+  --ink: #334155;
+  --muted: #64748b;
+  --line: rgb(15 23 42 / 0.09);
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --on-accent: #ffffff;
+  --logo-bg: #ffffff;
+  /* RF-14 — luces sutiles */
+  --orb-1: rgb(37 99 235 / 0.08);
+  --orb-2: rgb(59 130 246 / 0.07);
+  --orb-3: rgb(15 23 42 / 0.04);
+  --dot: rgb(15 23 42 / 0.045);
+  color-scheme: light;
+}
+
+.dark {
+  /* Paleta del logo TJ — oscuro: fondo azul marino, T blanca, J azul claro */
+  --bg: #0b1628;
+  --surface: #0f1d33;
+  --surface-2: #16263f;
+  --heading: #f8fafc;
+  --ink: #cbd5e1;
+  --muted: #8a9bb5;
+  --line: rgb(148 163 184 / 0.14);
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --on-accent: #0b1628;
+  --logo-bg: #0d152a;
+  --orb-1: rgb(59 130 246 / 0.16);
+  --orb-2: rgb(96 165 250 / 0.1);
+  --orb-3: rgb(37 99 235 / 0.1);
+  --dot: rgb(148 163 184 / 0.06);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-heading: var(--heading);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: 'Inter Variable', Inter, 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace;
 }
 
@@ -18,27 +63,19 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
-    color-scheme: dark;
   }
   body {
     @apply bg-bg font-sans text-ink antialiased;
+    transition: background-color 0.25s ease;
   }
   ::selection {
-    background: rgb(16 185 129 / 0.35);
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent-soft);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 6px;
   }
-}
-
-@utility card {
-  border: 1px solid var(--color-line);
-  background-color: rgb(20 20 22 / 0.6);
-  border-radius: 0.875rem;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 @utility btn-primary {
@@ -46,16 +83,13 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 0.625rem;
-  background-color: var(--color-accent);
-  color: #04120c;
+  border-radius: 0.5rem;
+  background-color: var(--accent);
+  color: var(--on-accent);
   font-weight: 600;
-  transition:
-    background-color 0.2s,
-    transform 0.2s;
+  transition: background-color 0.2s;
   &:hover {
-    background-color: var(--color-accent-soft);
-    transform: translateY(-1px);
+    background-color: var(--accent-hover);
   }
 }
 
@@ -64,20 +98,37 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 0.625rem;
-  border: 1px solid rgb(255 255 255 / 0.14);
-  background-color: rgb(20 20 22 / 0.6);
-  color: var(--color-ink);
-  font-weight: 600;
-  transition:
-    border-color 0.2s,
-    color 0.2s;
+  border-radius: 0.5rem;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  color: var(--heading);
+  font-weight: 500;
+  transition: border-color 0.2s;
   &:hover {
-    border-color: rgb(52 211 153 / 0.6);
+    border-color: color-mix(in srgb, var(--heading) 30%, transparent);
   }
 }
 
-/* RF-10 — Fondo con luces difusas que siguen el scroll.
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.375rem;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  padding: 0.25rem 0.625rem;
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+
+@utility eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* RF-10 / RF-14 — luces difusas que siguen el scroll.
    --p (0..1) lo escribe ScrollBackground; cada luz calcula su transform en CSS. */
 .scroll-bg {
   --p: 0;
@@ -85,23 +136,23 @@
 .scroll-bg .orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(90px);
+  filter: blur(100px);
   will-change: transform;
 }
 .scroll-bg .orb-1 {
   width: 46rem;
   height: 46rem;
-  top: -14rem;
-  left: -12rem;
-  background: rgb(16 185 129 / 0.22);
+  top: -16rem;
+  left: -14rem;
+  background: var(--orb-1);
   transform: translate3d(calc(var(--p) * 45vw), calc(var(--p) * 70vh), 0) scale(calc(1 - var(--p) * 0.25));
 }
 .scroll-bg .orb-2 {
   width: 38rem;
   height: 38rem;
   top: 35vh;
-  right: -14rem;
-  background: rgb(20 184 166 / 0.14);
+  right: -16rem;
+  background: var(--orb-2);
   transform: translate3d(calc(var(--p) * -40vw), calc(var(--p) * -45vh), 0) scale(calc(0.85 + var(--p) * 0.4));
 }
 .scroll-bg .orb-3 {
@@ -109,13 +160,13 @@
   height: 30rem;
   bottom: -16rem;
   left: 30vw;
-  background: rgb(148 163 184 / 0.08);
+  background: var(--orb-3);
   transform: translate3d(calc(var(--p) * -20vw), calc(var(--p) * -60vh), 0);
 }
 .scroll-bg .grain {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 24px 24px;
   mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
 }
@@ -123,29 +174,14 @@
 /* RF-08 — aparición al entrar en viewport */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(16px);
   transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
+    opacity 0.6s ease,
+    transform 0.6s ease;
 }
 .reveal.is-visible {
   opacity: 1;
   transform: none;
-}
-
-.caret {
-  display: inline-block;
-  width: 2px;
-  height: 0.95em;
-  margin-left: 3px;
-  vertical-align: -0.08em;
-  background: var(--color-accent-soft);
-  animation: blink 1s steps(1) infinite;
-}
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
 }
 
 .pulse-dot {
@@ -171,12 +207,14 @@
   html {
     scroll-behavior: auto;
   }
+  body {
+    transition: none;
+  }
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  .caret,
   .pulse-dot::after {
     animation: none;
   }

@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a0a0b"/><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#10b981" stroke-opacity=".5" stroke-width="2"/><text x="32" y="42" text-anchor="middle" font-family="ui-monospace,monospace" font-size="26" font-weight="700" fill="#34d399">TJ</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <!-- Monograma TJ, versión oscura -->
+  <rect width="120" height="120" rx="28" fill="#0D152A"/>
+  <path d="M24 34H96M42 34V88" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+  <path d="M78 40V71C78 82 71 87 59 87" fill="none" stroke="#62A4FB" stroke-width="12"/>
+</svg>

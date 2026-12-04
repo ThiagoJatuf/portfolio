@@ -1,26 +1,27 @@
+import type { ReactNode } from 'react'
 import { Reveal } from './Reveal'
 
-interface SectionHeaderProps {
-  index: string
-  label: string
+interface SectionProps {
+  id: string
   title: string
   subtitle?: string
-  id: string
+  children: ReactNode
 }
 
-/** RF-11: encabezado alineado a la izquierda con etiqueta mono numerada. */
-export function SectionHeader({ index, label, title, subtitle, id }: SectionHeaderProps) {
+/** RF-15: sección con título simple alineado a la izquierda y bajada en gris. */
+export function Section({ id, title, subtitle, children }: SectionProps) {
+  const titleId = `${id}-title`
   return (
-    <Reveal className="mb-12 max-w-2xl">
-      <p className="flex items-center gap-3 font-mono text-sm text-accent-soft">
-        <span>{index}</span>
-        <span className="h-px w-8 bg-accent/60" aria-hidden="true" />
-        <span className="text-muted">{label}</span>
-      </p>
-      <h2 id={id} className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-        {title}
-      </h2>
-      {subtitle && <p className="mt-3 text-lg text-muted">{subtitle}</p>}
-    </Reveal>
+    <section id={id} aria-labelledby={titleId} className="py-12 sm:py-14">
+      <div className="mx-auto max-w-5xl px-6">
+        <Reveal className="mb-8">
+          <h2 id={titleId} className="text-2xl font-bold tracking-tight text-heading sm:text-3xl">
+            {title}
+          </h2>
+          {subtitle && <p className="mt-2 max-w-2xl text-muted">{subtitle}</p>}
+        </Reveal>
+        {children}
+      </div>
+    </section>
   )
 }
