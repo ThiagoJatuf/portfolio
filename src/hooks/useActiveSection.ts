@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 /** RF-01: devuelve el id de la sección que cruza el centro del viewport. */
 export function useActiveSection(ids: string[]): string {
-  const [active, setActive] = useState(ids[0] ?? '')
+  const [active, setActive] = useState('')
 
   useEffect(() => {
     const observer = new IntersectionObserver(
