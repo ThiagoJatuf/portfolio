@@ -15,7 +15,7 @@ export const profile: Profile = {
   avatarUrl: avatar,
   available: true,
   socials: {
-    github: 'https://github.com/412498-Jatuf',
+    github: 'https://github.com/ThiagoJatuf',
     linkedin: 'https://www.linkedin.com/in/thiago-uriel-jatuf-b0b208364/',
     whatsapp: '5493512080666',
     whatsappMessage: '¡Hola Thiago! Vi tu portfolio y me gustaría hablar con vos.',
@@ -86,7 +86,7 @@ export const profile: Profile = {
       tags: ['Java 21', 'Spring Boot', 'Angular 21', 'PostgreSQL', 'Flyway', 'JUnit 5', 'Docker', 'Render'],
       category: 'Full Stack',
       featured: true,
-      repoUrl: 'https://github.com/412498-Jatuf/barberia-Il-Magro',
+      repoUrl: 'https://github.com/ThiagoJatuf/barberia-Il-Magro',
       demoUrl: 'https://ilmagro.onrender.com/',
     },
     {
