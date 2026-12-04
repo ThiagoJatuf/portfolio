@@ -1,0 +1,186 @@
+@import 'tailwindcss';
+
+/* RF-09 — Paleta "Grafito + esmeralda" */
+@theme {
+  --color-bg: #0a0a0b;
+  --color-surface: #141416;
+  --color-surface-2: #1c1c1f;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-ink: #ededed;
+  --color-muted: #8a8a93;
+  --color-accent: #10b981;
+  --color-accent-soft: #34d399;
+  --font-sans: Inter, 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+  ::selection {
+    background: rgb(16 185 129 / 0.35);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@utility card {
+  border: 1px solid var(--color-line);
+  background-color: rgb(20 20 22 / 0.6);
+  border-radius: 0.875rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.625rem;
+  background-color: var(--color-accent);
+  color: #04120c;
+  font-weight: 600;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+  &:hover {
+    background-color: var(--color-accent-soft);
+    transform: translateY(-1px);
+  }
+}
+
+@utility btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.625rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background-color: rgb(20 20 22 / 0.6);
+  color: var(--color-ink);
+  font-weight: 600;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+  &:hover {
+    border-color: rgb(52 211 153 / 0.6);
+  }
+}
+
+/* RF-10 — Fondo con luces difusas que siguen el scroll.
+   --p (0..1) lo escribe ScrollBackground; cada luz calcula su transform en CSS. */
+.scroll-bg {
+  --p: 0;
+}
+.scroll-bg .orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+.scroll-bg .orb-1 {
+  width: 46rem;
+  height: 46rem;
+  top: -14rem;
+  left: -12rem;
+  background: rgb(16 185 129 / 0.22);
+  transform: translate3d(calc(var(--p) * 45vw), calc(var(--p) * 70vh), 0) scale(calc(1 - var(--p) * 0.25));
+}
+.scroll-bg .orb-2 {
+  width: 38rem;
+  height: 38rem;
+  top: 35vh;
+  right: -14rem;
+  background: rgb(20 184 166 / 0.14);
+  transform: translate3d(calc(var(--p) * -40vw), calc(var(--p) * -45vh), 0) scale(calc(0.85 + var(--p) * 0.4));
+}
+.scroll-bg .orb-3 {
+  width: 30rem;
+  height: 30rem;
+  bottom: -16rem;
+  left: 30vw;
+  background: rgb(148 163 184 / 0.08);
+  transform: translate3d(calc(var(--p) * -20vw), calc(var(--p) * -60vh), 0);
+}
+.scroll-bg .grain {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+}
+
+/* RF-08 — aparición al entrar en viewport */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 3px;
+  vertical-align: -0.08em;
+  background: var(--color-accent-soft);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .caret,
+  .pulse-dot::after {
+    animation: none;
+  }
+  .scroll-bg .orb {
+    transform: none !important;
+  }
+}
