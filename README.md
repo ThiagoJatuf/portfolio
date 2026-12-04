@@ -5,8 +5,7 @@
 **Portfolio personal de Thiago Uriel Jatuf, desarrollador Full Stack**
 Estudiante de la Tecnicatura Universitaria en Programación, UTN FRC
 
-<!-- Reemplazar por la URL real cuando esté publicado en Netlify -->
-[**Ver sitio en vivo**](#deploy) · [LinkedIn](https://www.linkedin.com/in/thiago-uriel-jatuf-b0b208364/) · [GitHub](https://github.com/ThiagoJatuf)
+[**Ver sitio en vivo**](https://portfolio-thiago-jatuf.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/thiago-uriel-jatuf-b0b208364/) · [GitHub](https://github.com/ThiagoJatuf)
 
 ![React](https://img.shields.io/badge/React_19-20232a?logo=react&logoColor=61dafb)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
@@ -117,6 +116,8 @@ Todo el contenido está en **[`src/data/profile.ts`](src/data/profile.ts)**. Los
 ## Deploy
 
 El sitio es 100% estático. En Netlify:
+
+Publicado en **https://portfolio-thiago-jatuf.netlify.app/**
 
 1. **Add new site → Import an existing project** y elegir este repo.
 2. [`netlify.toml`](netlify.toml) ya configura el comando de build (`npm run build`) y la carpeta a publicar (`dist`).
