@@ -6,7 +6,7 @@
 Estudiante de la Tecnicatura Universitaria en Programación, UTN FRC
 
 <!-- Reemplazar por la URL real cuando esté publicado en Netlify -->
-[**Ver sitio en vivo**](#deploy) · [LinkedIn](https://www.linkedin.com/in/thiago-uriel-jatuf-b0b208364/) · [GitHub](https://github.com/412498-Jatuf)
+[**Ver sitio en vivo**](#deploy) · [LinkedIn](https://www.linkedin.com/in/thiago-uriel-jatuf-b0b208364/) · [GitHub](https://github.com/ThiagoJatuf)
 
 ![React](https://img.shields.io/badge/React_19-20232a?logo=react&logoColor=61dafb)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
@@ -86,7 +86,7 @@ Las especificaciones viven en [`specs/`](specs/) y guían todo el desarrollo:
 Requisitos: Node.js 20 o superior.
 
 ```bash
-git clone https://github.com/412498-Jatuf/portfolio.git
+git clone https://github.com/ThiagoJatuf/portfolio.git
 cd portfolio
 npm install
 npm run dev       # http://localhost:5173
@@ -121,5 +121,5 @@ El sitio es 100% estático. En Netlify:
 **Thiago Uriel Jatuf**, Córdoba, Argentina
 
 - LinkedIn: [thiago-uriel-jatuf](https://www.linkedin.com/in/thiago-uriel-jatuf-b0b208364/)
-- GitHub: [@412498-Jatuf](https://github.com/412498-Jatuf)
+- GitHub: [@ThiagoJatuf](https://github.com/ThiagoJatuf)
 - Email: [thiagojatuf@gmail.com](mailto:thiagojatuf@gmail.com)
