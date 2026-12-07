@@ -34,8 +34,13 @@ export function ProjectCard({ project: p }: { project: Project }) {
           ))}
         </ul>
 
-        {(p.demoUrl || p.repoUrl) && (
-          <div className="mt-auto flex gap-5 pt-5 text-sm font-medium">
+        {(p.demoUrl || p.repoUrl || p.presentationUrl) && (
+          <div className="mt-auto flex flex-wrap gap-5 pt-5 text-sm font-medium">
+            {p.presentationUrl && (
+              <a href={p.presentationUrl} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                Presentación ↗<span className="sr-only"> de {p.title}</span>
+              </a>
+            )}
             {p.demoUrl && (
               <a href={p.demoUrl} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
                 Sitio ↗<span className="sr-only"> de {p.title}</span>

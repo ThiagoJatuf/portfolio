@@ -2,7 +2,7 @@ import type { Skill, SkillCategory } from '../types'
 import { Reveal } from './ui/Reveal'
 import { Section } from './ui/SectionHeader'
 
-const ORDER: SkillCategory[] = ['Backend', 'Frontend', 'Bases de datos', 'Testing', 'DevOps', 'Prácticas']
+const ORDER: SkillCategory[] = ['Backend', 'Frontend', 'Bases de datos', 'Testing', 'DevOps', 'Prácticas', 'IA aplicada']
 
 /** RF-15: stack en columnas por categoría. */
 export function Skills({ skills }: { skills: Skill[] }) {
