@@ -111,7 +111,8 @@ export const profile: Profile = {
     { name: 'Spec-Driven Development', category: 'IA aplicada' },
     { name: 'Context Engineering', category: 'IA aplicada' },
     { name: 'Agent Skills', category: 'IA aplicada' },
-    { name: 'MCP', category: 'IA aplicada' },  ],
+    { name: 'MCP', category: 'IA aplicada' },
+  ],
   projects: [
     {
       title: 'Barbería Il Magro',
