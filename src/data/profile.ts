@@ -44,7 +44,7 @@ export const profile: Profile = {
         'Integré avisos de cada reserva al barbero por WhatsApp y mail (Brevo).',
         'Modelé la base de datos en PostgreSQL (Supabase) con migraciones versionadas con Flyway.',
         'Escribí tests unitarios y de integración de la API con JUnit 5, AssertJ y Spring Boot Test.',
-        'Usé IA en el desarrollo aplicando Spec-Driven Development, Context Engineering, Agent Skills y MCP.',
+        'Trabajé con asistentes de IA guiados por especificaciones (Spec-Driven Development), con Context Engineering y Agent Skills.',
         'Lo desplegué con Docker (build multi-stage) en Render; hoy lo usan clientes reales todos los días.',
       ],
       tech: ['Java 21', 'Spring Boot', 'Spring Security', 'Spring Data JPA', 'Angular 21', 'TypeScript', 'SCSS', 'PostgreSQL', 'Supabase', 'Flyway', 'JUnit 5', 'AssertJ', 'Docker', 'Render', 'Brevo'],
