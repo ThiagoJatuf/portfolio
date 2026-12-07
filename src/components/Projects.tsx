@@ -18,7 +18,7 @@ export function Projects({ projects, githubUrl }: { projects: Project[]; githubU
     .sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
 
   return (
-    <Section id="proyectos" title="Proyectos" subtitle="Proyectos reales y académicos donde trabajé de punta a punta, del backend al deploy.">
+    <Section id="proyectos" title="Proyectos" subtitle="Proyectos reales y académicos en los que trabajé desde el diseño hasta el despliegue.">
       {categories.length > 1 && (
         <div role="group" aria-label="Filtrar proyectos" className="mb-8 flex flex-wrap gap-2">
           {filters.map((f) => (
