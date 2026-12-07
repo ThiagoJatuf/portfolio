@@ -1,6 +1,6 @@
 // Contrato de datos — specs 001 §6, 002 §3 y 003 §3
 
-export type SkillCategory = 'Backend' | 'Frontend' | 'Bases de datos' | 'Testing' | 'DevOps' | 'Prácticas'
+export type SkillCategory = 'Backend' | 'Frontend' | 'Bases de datos' | 'Testing' | 'DevOps' | 'Prácticas' | 'IA aplicada'
 
 export type ProjectCategory = 'Full Stack' | 'Frontend' | 'Backend'
 
@@ -39,6 +39,8 @@ export interface Project {
   featured?: boolean
   repoUrl?: string
   demoUrl?: string
+  /** Publicación o video donde se presenta el producto */
+  presentationUrl?: string
 }
 
 export interface Profile {
